@@ -5,7 +5,7 @@
 ## Github  : @adi1090x
 ## Twitter : @adi1090x
 
-dir="~/.config/polybar/scripts/rofi"
+dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 rofi_command="rofi -no-config -theme $dir/settings.rasi"
 
@@ -65,20 +65,20 @@ case $chosen in
                         ;;
                     "Mirror Displays")
                         if [[ $DESKTOP_SESSION == "hyprland" ]]; then
-                            hyprctl keyword monitor "DP-1,1920x1080@60,0x0,1" && hyprctl keyword monitor "HDMI-A-1,1920x1080@60,0x0,1,mirror,DP-1"
+                            hyprctl keyword monitor "HDMI-A-1,1920x1080@60,0x0,1" && hyprctl keyword monitor "HDMI-A-1,1920x1080@60,0x0,1,mirror,HDMI-A-1"
                         elif [[ $DESKTOP_SESSION == "i3" ]]; then
-                            xrandr --output DVI-D-0 --off --output HDMI-0 --mode 1920x1080 --pos 0x0 --rotate normal --output DP-0 --off --output DP-1 --primary --mode 1920x1080 --pos 0x0 --rotate normal && ~/.config/polybar/launch.sh
+                            xrandr --output DVI-D-0 --off --output HDMI-0 --mode 1920x1080 --pos 0x0 --rotate normal --output DP-0 --off --output HDMI-A-1 --primary --mode 1920x1080 --pos 0x0 --rotate normal && ~/.config/polybar/launch.sh
                         elif [[ $XDG_SESSION_TYPE == "x11" ]]; then
-                            xrandr --output DVI-D-0 --off --output HDMI-0 --mode 1920x1080 --pos 0x0 --rotate normal --output DP-0 --off --output DP-1 --primary --mode 1920x1080 --pos 0x0 --rotate normal
+                            xrandr --output DVI-D-0 --off --output HDMI-0 --mode 1920x1080 --pos 0x0 --rotate normal --output DP-0 --off --output HDMI-A-1 --primary --mode 1920x1080 --pos 0x0 --rotate normal
                         fi
                         ;;
                     "Extend Displays")
                         if [[ $DESKTOP_SESSION == "hyprland" ]]; then
-                            hyprctl keyword monitor "DP-1,1920x1080@60,0x768,1" && hyprctl keyword monitor "HDMI-A-1,1366x768@60,0x0,1"
+                            hyprctl keyword monitor "HDMI-A-1,1920x1080@60,0x768,1" && hyprctl keyword monitor "HDMI-A-1,1366x768@60,0x0,1"
                         elif [[ $DESKTOP_SESSION == "i3" ]]; then
-                            xrandr --output DVI-D-0 --off --output HDMI-0 --mode 1366x768 --pos 0x0 --rotate normal --output DP-0 --off --output DP-1 --primary --mode 1920x1080 --pos 0x768 --rotate normal  && ~/.config/polybar/launch.sh
+                            xrandr --output DVI-D-0 --off --output HDMI-0 --mode 1366x768 --pos 0x0 --rotate normal --output DP-0 --off --output HDMI-A-1 --primary --mode 1920x1080 --pos 0x768 --rotate normal  && ~/.config/polybar/launch.sh
                         elif [[ $XDG_SESSION_TYPE == "x11" ]]; then
-                            xrandr --output DVI-D-0 --off --output HDMI-0 --mode 1366x768 --pos 0x0 --rotate normal --output DP-0 --off --output DP-1 --primary --mode 1920x1080 --pos 0x768 --rotate normal
+                            xrandr --output DVI-D-0 --off --output HDMI-0 --mode 1366x768 --pos 0x0 --rotate normal --output DP-0 --off --output HDMI-A-1 --primary --mode 1920x1080 --pos 0x768 --rotate normal
                         fi
                         ;;
                 esac

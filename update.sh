@@ -13,4 +13,4 @@ cd "$DOTFILES_DIR"
 git pull --rebase
 
 echo "==> Running installer to update symlinks..."
-"$DOTFILES_DIR/install.sh" "$@"
+"$DOTFILES_DIR/install.sh" --no-packages "$@"

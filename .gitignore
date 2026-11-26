@@ -1,6 +1,6 @@
 .DS_Store
 temp
-.log
+*.log
 nohup.out
 *.bak
 
@@ -24,24 +24,3 @@ nohup.out
 .config/gtk-4.0/settings.ini
 .config/gtk-4.0/gtk.css
 .config/gtk-4.0/gtk-dark.css
-
-# Legacy paths (for compatibility)
-DotFiles/.config/environment.d/11-pc.conf
-DotFiles/.config/ulauncher/user-themes/libadwaita/
-DotFiles/.config/i3/blurred_wallpaper.jpg
-DotFiles/.config/i3/wallpaper.conf
-DotFiles/.config/sway/wallpaper.conf
-DotFiles/.config/sway/outputs
-DotFiles/.config/sway/workspaces
-DotFiles/.config/hypr/wallpaper.conf
-DotFiles/.config/hypr/monitors.conf
-DotFiles/.config/hypr/workspaces.conf
-DotFiles/.config/mpv/memo-history.log
-DotFiles/.config/gtk-3.0/assets/
-DotFiles/.config/gtk-4.0/assets/
-DotFiles/.config/gtk-3.0/colors.css
-DotFiles/.config/gtk-4.0/colors.css
-DotFiles/.config/gtk-3.0/settings.ini
-DotFiles/.config/gtk-4.0/settings.ini
-DotFiles/.config/gtk-4.0/gtk.css
-DotFiles/.config/gtk-4.0/gtk-dark.css

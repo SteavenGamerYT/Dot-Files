@@ -55,7 +55,8 @@ dot-files/
 ├── .local/             # User data, Flatpak overrides, Nemo actions, KDE color schemes
 ├── .ssh/               # SSH client configuration
 ├── scripts/            # System & desktop management utilities
-│   ├── theme-switcher.sh   # Switch between Nordic & Fluent dark themes
+│   ├── theme-switcher.sh   # Switch between Nordic, Nordic Red & Fluent dark themes
+│   ├── sync-themes.sh      # Sync system themes & cursors to ~/.local/share/
 │   ├── patch-emulator-desktops.sh # Patch emulator desktop launchers for game-run
 │   ├── cpu-mhz/        # CPU frequency management
 │   ├── Audio/          # Per-machine audio configuration & services
@@ -65,8 +66,7 @@ dot-files/
 ├── Screenshots/        # Showcase screenshots
 ├── install.sh          # Safe installer with automatic backups & dry-run support
 ├── update.sh           # Pull latest changes & refresh symlinks
-├── theme.sh            # Quick launcher for Nordic theme
-└── theme2.sh           # Quick launcher for Fluent theme
+└── theme.sh            # Quick launcher for theme-switcher.sh
 ```
 
 ---
@@ -84,6 +84,9 @@ cd ~/GitHub/dot-files
 
 # Run installation (existing files will be safely backed up to ~/.dotfiles_backup/)
 ./install.sh
+
+# Refresh symlinks only (skip package installation/upgrades)
+./install.sh --no-packages
 ```
 
 ### Desktop Settings
@@ -108,22 +111,16 @@ Easily switch themes across GTK (2/3/4), Qt/Kvantum, KDE Color Schemes, Waybar, 
 
 ```bash
 # Apply Pure Nordic (Frost cyan/blue, Nordic GTK/Kvantum, Nordic folders)
-./scripts/theme-switcher.sh nordic
-# Or shortcut:
-./theme.sh
+./theme.sh nordic
 
 # Apply Nordic Red / Adwaita Red (Burgundy accents, Mint-Y-Dark-Red, red folders)
-./scripts/theme-switcher.sh red
-# Or shortcut:
-./theme3.sh
+./theme.sh red
 
 # Apply Fluent Dark (Adwaita Dark, Fluent-Dark, Adwaita folders)
-./scripts/theme-switcher.sh fluent
-# Or shortcut:
-./theme2.sh
+./theme.sh fluent
 ```
 
-Running `./scripts/theme-switcher.sh` without arguments launches an interactive selection menu (supports both terminal and Rofi).
+Running `./theme.sh` (or `./scripts/theme-switcher.sh`) without arguments launches an interactive selection menu (supports both terminal and Rofi).
 
 ---
 

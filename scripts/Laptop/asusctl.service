@@ -4,7 +4,7 @@ After=asusd.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/env bash -c "/home/omarhanykasban/DotFiles/Scripts/Laptop/asusctl.sh || true"
+ExecStart=/usr/bin/env bash -c "/home/omarhanykasban/DotFiles/scripts/Laptop/asusctl.sh || true"
 RemainAfterExit=yes
 
 [Install]

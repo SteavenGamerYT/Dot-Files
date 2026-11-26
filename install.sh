@@ -12,6 +12,7 @@ BACKUP_DIR="$HOME/.dotfiles_backup/$BACKUP_TIMESTAMP"
 
 DRY_RUN=false
 FORCE=false
+SKIP_PACKAGES=false
 
 # ------------------------------------------------------------------------------
 # Helpers & CLI arguments
@@ -21,18 +22,20 @@ usage() {
 Usage: $(basename "$0") [OPTIONS]
 
 Options:
-  -d, --dry-run   Show actions that would be taken without modifying anything
-  -f, --force     Skip backup and force-link
-  -h, --help      Display this help message
+  -d, --dry-run       Show actions that would be taken without modifying anything
+  -f, --force         Skip backup and force-link
+  -n, --no-packages   Skip package installation/updates
+  -h, --help          Display this help message
 EOF
     exit 0
 }
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        -d|--dry-run) DRY_RUN=true; shift ;;
-        -f|--force)   FORCE=true; shift ;;
-        -h|--help)    usage ;;
+        -d|--dry-run)     DRY_RUN=true; shift ;;
+        -f|--force)       FORCE=true; shift ;;
+        -n|--no-packages|--skip-packages) SKIP_PACKAGES=true; shift ;;
+        -h|--help)        usage ;;
         *) echo "Unknown option: $1"; usage ;;
     esac
 done
@@ -94,7 +97,7 @@ link_target() {
 if [ -r /etc/os-release ]; then
     source /etc/os-release
 
-    if [[ "${ID:-}" =~ ^[Ss]teaven[Ll]inux$ ]]; then
+    if [[ "${ID:-}" =~ ^[Ss]teaven[Ll]inux$ ]] && [ "$SKIP_PACKAGES" = false ]; then
         blue "==> SteavenLinux detected."
 
         STEAVEN_PACKAGES=(
@@ -140,10 +143,12 @@ if [ -r /etc/os-release ]; then
         if [ "$DRY_RUN" = true ]; then
             yellow "  [would update] paru -Syu --needed --noconfirm"
             yellow "  [would install] ${STEAVEN_PACKAGES[*]}"
-        else
+        elif command -v paru >/dev/null 2>&1; then
             blue "==> Updating package database and installing SteavenLinux packages..."
 
             paru -Syu --needed --noconfirm "${STEAVEN_PACKAGES[@]}"
+        else
+            yellow "  [warn] paru not found; skipping package installation."
         fi
     fi
 fi
@@ -204,8 +209,28 @@ for item in "$DOTFILES_DIR/.config"/*; do
     link_target "$item" "$HOME/.config/$name"
 done
 
+# Clean up broken symlinks in ~/.config pointing into this dotfiles repo
+for link in "$HOME/.config"/*; do
+    if [ -L "$link" ] && [ ! -e "$link" ]; then
+        target="$(readlink "$link" || true)"
+        if [[ "$target" == "$DOTFILES_DIR/"* || "$target" == "$HOME/DotFiles/"* ]]; then
+            if [ "$DRY_RUN" = true ]; then
+                echo "  [would prune]  $link (broken -> $target)"
+            else
+                rm -f "$link"
+                yellow "  [pruned] $link (broken -> $target)"
+            fi
+        fi
+    fi
+done
+
 # 5. Specialized application links
 blue "--> Linking specialized application data..."
+
+# Default cursor icon theme
+if [ -d "$DOTFILES_DIR/.icons/default" ]; then
+    link_target "$DOTFILES_DIR/.icons/default" "$HOME/.icons/default"
+fi
 
 # MPV Flatpak override config
 if [ -d "$DOTFILES_DIR/.config/mpv" ]; then
@@ -285,8 +310,6 @@ fi
 if [ "$DRY_RUN" = false ]; then
     find "$DOTFILES_DIR/scripts" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
     [ -f "$DOTFILES_DIR/theme.sh" ] && chmod +x "$DOTFILES_DIR/theme.sh"
-    [ -f "$DOTFILES_DIR/theme2.sh" ] && chmod +x "$DOTFILES_DIR/theme2.sh"
-    [ -f "$DOTFILES_DIR/theme3.sh" ] && chmod +x "$DOTFILES_DIR/theme3.sh"
 fi
 
 echo ""

@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-# Compatibility wrapper for Nordic theme
-exec "$(dirname "$0")/scripts/theme-switcher.sh" nordic "$@"
+# Quick launcher for theme-switcher (accepts: nordic | nordic-red | fluent, or interactive if omitted)
+exec "$(dirname "$0")/scripts/theme-switcher.sh" "$@"

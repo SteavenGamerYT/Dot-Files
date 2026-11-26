@@ -1,5 +1,5 @@
 # Rx 7600 XT
-output "DP-1" {
+output "HDMI-A-1" {
     mode  1920x1080@100.0Hz
     pos 0 768
     transform normal
@@ -9,7 +9,7 @@ output "DP-1" {
     dpms on
     color_profile icc ~/.config/sway/display-color-profile/msi-mp225-pro.icm
 }
-output "DP-2" {
+output "HDMI-A-2" {
     mode 1920x1080@60.0Hz
     pos 1920 768
     transform normal
@@ -28,10 +28,10 @@ output "DP-2" {
 #    adaptive_sync off
 #    dpms on
 #}
-workspace 1 output DP-1
-workspace 2 output DP-2
+workspace 1 output HDMI-A-1
+workspace 2 output HDMI-A-2
 #workspace 1 output HDMI-A-2
-exec_always --no-startup-id uwsm app -- xrandr --output DP-1 --primary
+exec_always --no-startup-id uwsm app -- xrandr --output HDMI-A-1 --primary
 
 # GTX 1650
 #output "DVI-D-1" disable

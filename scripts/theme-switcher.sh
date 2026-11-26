@@ -382,6 +382,7 @@ EOF
     safe_sed "s/^\(\s*\)icon-theme: \".*/\1icon-theme: \"$ROFI_ICON\";/" "$prefix/rofi/config.rasi"
     safe_sed "s|@import[[:space:]]*\"~/.config/rofi/colors/.*|@import \"~/.config/rofi/colors/$ROFI_COLORS\"|" "$prefix/rofi/launcher/shared/colors.rasi"
     safe_sed "s|@import[[:space:]]*\"~/.config/rofi/colors/.*|@import \"~/.config/rofi/colors/$ROFI_COLORS\"|" "$prefix/rofi/powermenu/shared/colors.rasi"
+    safe_sed "s|@import[[:space:]]*\"~/.config/rofi/colors/.*|@import \"~/.config/rofi/colors/$ROFI_COLORS\"|" "$prefix/rofi/settings/shared/colors.rasi"
     safe_copy "$DOTFILES_DIR/.config/rofi/$ROFI_CLIP" "$prefix/rofi/clipboard.rasi"
 
     # Kitty

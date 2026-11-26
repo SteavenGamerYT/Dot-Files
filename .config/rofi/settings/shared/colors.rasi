@@ -1,0 +1,23 @@
+/**
+ *
+ * Author : Aditya Shakya (adi1090x)
+ * Github : @adi1090x
+ * 
+ * Colors
+ *
+ **/
+
+/* Import color-scheme from `colors` directory */
+@import "~/.config/rofi/colors/nord.rasi"
+
+* {
+    al:    #00000000;
+    bg:    @background;
+    bg1:   @background-alt;
+    bg2:   @background-alt;
+    bg3:   @selected;
+    bg4:   @selected;
+    fg:    @foreground;
+    fga:   @foreground;
+    ac:    @selected;
+}

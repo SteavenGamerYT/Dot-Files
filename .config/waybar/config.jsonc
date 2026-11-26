@@ -230,7 +230,7 @@
         "interval": 1800,
         "return-type": "json",
         "exec": "~/.config/waybar/scripts/check-updates.sh",
-        "on-click": "~/.config/waybar/update.sh",
+        "on-click": "~/.config/waybar/scripts/update.sh",
         "signal": 8
     },
 
@@ -269,6 +269,6 @@
     "custom/settings": {
         "format": "",
         "tooltip": false,
-        "on-click": "~/.config/scripts/settings.sh"
+        "on-click": "~/.config/rofi/settings/settings.sh"
     }
 }
