@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "executable": "/home/omarhanykasban/.local/bin/host-python",
+    "prefix": "/usr",
+    "version": "3.14.10.final.0",
+    "is64Bit": true,
+    "symlinks": [
+      "/home/omarhanykasban/.local/bin/host-python",
+      "/home/omarhanykasban/.local/bin/python3.14"
+    ]
+  },
+  "symlinks": [
+    [
+      "/home/omarhanykasban/.local/bin/host-python",
+      {
+        "secs_since_epoch": 1795257624,
+        "nanos_since_epoch": 379945604
+      },
+      null
+    ],
+    [
+      "/home/omarhanykasban/.local/bin/python3.14",
+      {
+        "secs_since_epoch": 1795257627,
+        "nanos_since_epoch": 63945563
+      },
+      null
+    ]
+  ]
+}

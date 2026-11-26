@@ -1,0 +1,21 @@
+{
+  "environment": {
+    "executable": "/usr/bin/python3.14",
+    "prefix": "/usr",
+    "version": "3.14.9.final.0",
+    "is64Bit": true,
+    "symlinks": [
+      "/usr/bin/python3.14"
+    ]
+  },
+  "symlinks": [
+    [
+      "/usr/bin/python3.14",
+      {
+        "secs_since_epoch": 0,
+        "nanos_since_epoch": 0
+      },
+      null
+    ]
+  ]
+}

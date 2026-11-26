@@ -1,0 +1,55 @@
+#!/bin/bash
+if [ -f /.flatpak-info ]; then
+    # Ensure terminal type is set
+    export TERM="${TERM:-xterm-256color}"
+    export COLORTERM="${COLORTERM:-truecolor}"
+
+    # Sync and translate shell integration scripts so host bash can access them
+    SCRIPT_DIR="$HOME/.local/share/vscode-host-python/scripts"
+    mkdir -p "$SCRIPT_DIR"
+
+    NEW_ARGS=()
+    has_rc_or_init=false
+
+    for arg in "$@"; do
+        case "$arg" in
+            /app/extra/vscode/resources/app/out/vs/workbench/contrib/terminal/common/scripts/*)
+                fname=$(basename "$arg")
+                cp -u "$arg" "$SCRIPT_DIR/$fname" 2>/dev/null || cp "$arg" "$SCRIPT_DIR/$fname" 2>/dev/null
+                NEW_ARGS+=("$SCRIPT_DIR/$fname")
+                has_rc_or_init=true
+                ;;
+            --init-file|--rcfile)
+                NEW_ARGS+=("$arg")
+                has_rc_or_init=true
+                ;;
+            *)
+                NEW_ARGS+=("$arg")
+                ;;
+        esac
+    done
+
+    # If no custom init file or command flag was passed, ensure ~/.bashrc is loaded
+    if [ "$has_rc_or_init" = false ]; then
+        is_cmd=false
+        for a in "${NEW_ARGS[@]}"; do
+            if [ "$a" = "-c" ]; then
+                is_cmd=true
+                break
+            fi
+        done
+        if [ "$is_cmd" = false ]; then
+            NEW_ARGS=(--rcfile "$HOME/.bashrc" "${NEW_ARGS[@]}")
+        fi
+    fi
+
+    FORWARD_ENVS="TERM,COLORTERM,VSCODE_INJECTION,VSCODE_SHELL_INTEGRATION,TERM_PROGRAM,TERM_PROGRAM_VERSION,VSCODE_NONCE"
+
+    if [ -x /app/bin/host-spawn ]; then
+        exec /app/bin/host-spawn -env "$FORWARD_ENVS" /usr/bin/bash "${NEW_ARGS[@]}"
+    else
+        exec flatpak-spawn --host --env=TERM="$TERM" --env=COLORTERM="$COLORTERM" /usr/bin/bash "${NEW_ARGS[@]}"
+    fi
+else
+    exec /usr/bin/bash "$@"
+fi

@@ -1,3 +1,3 @@
 [Context]
 sockets=wayland
-filesystems=~/GitHub:rw;~/GitHub/dot-files:rw
+filesystems=~/GitHub:rw;~/GitHub/dot-files:rw;~/DotFiles:rw;~/.var/app/com.visualstudio.code/config/Code/User:rw;xdg-config/Code:rw;~/.local/share/vscode-host-python:rw;~/.local/bin:rw;

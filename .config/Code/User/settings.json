@@ -1,0 +1,30 @@
+{
+    "telemetry.telemetryLevel": "off",
+    "tabnine.experimentalAutoImports": true,
+    "security.workspace.trust.untrustedFiles": "open",
+    "explorer.confirmDelete": true,
+    "arduino.useArduinoCli": true,
+    "chatgpt.lang": "en",
+    "workbench.iconTheme": "vscode-icons",
+    "workbench.productIconTheme": "fluent-icons",
+    "workbench.colorTheme": "Nordic King",
+    "workbench.secondarySideBar.defaultVisibility": "visible",
+
+    "terminal.integrated.profiles.linux": {
+        "host-bash": {
+            "path": "/home/omarhanykasban/.local/share/vscode-host-python/bin/bash"
+        },
+        "host-spawn": {
+            "path": "/app/bin/host-spawn",
+            "args": ["bash"],
+            "icon": "terminal-bash"
+        },
+        "flatpak-sandbox": {
+            "path": "/bin/bash"
+        }
+    },
+    "terminal.integrated.defaultProfile.linux": "host-bash",
+    "python.analysis.extraPaths": [
+        "/run/host/usr/lib/python3.14/site-packages"
+    ]
+}

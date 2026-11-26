@@ -166,8 +166,10 @@ fi
 if [ "$DRY_RUN" = false ]; then
     mkdir -p "$HOME/.config"
     mkdir -p "$HOME/.ssh"
+    mkdir -p "$HOME/.local/bin"
     mkdir -p "$HOME/.local/share"
     mkdir -p "$HOME/.var/app/io.mpv.Mpv/config"
+    mkdir -p "$HOME/.var/app/com.visualstudio.code/config/Code/User"
 fi
 
 # 1. Compatibility symlink for legacy ~/DotFiles path
@@ -252,6 +254,25 @@ if [ -d "$DOTFILES_DIR/.local/share/color-schemes" ]; then
     link_target "$DOTFILES_DIR/.local/share/color-schemes" "$HOME/.local/share/color-schemes"
 fi
 
+# VS Code Flatpak host Python & Bash helper
+if [ -d "$DOTFILES_DIR/.local/share/vscode-host-python" ]; then
+    link_target "$DOTFILES_DIR/.local/share/vscode-host-python" "$HOME/.local/share/vscode-host-python"
+fi
+
+# Local binaries (~/.local/bin)
+if [ -d "$DOTFILES_DIR/.local/bin" ]; then
+    for bin_file in "$DOTFILES_DIR/.local/bin"/*; do
+        [ -e "$bin_file" ] || continue
+        bin_name="$(basename "$bin_file")"
+        link_target "$bin_file" "$HOME/.local/bin/$bin_name"
+    done
+fi
+
+# VS Code Flatpak User settings
+if [ -f "$DOTFILES_DIR/.config/Code/User/settings.json" ]; then
+    link_target "$DOTFILES_DIR/.config/Code/User/settings.json" "$HOME/.var/app/com.visualstudio.code/config/Code/User/settings.json"
+fi
+
 # Initialize default GTK and device-specific environment.d configurations
 if [ "$DRY_RUN" = false ]; then
     mkdir -p "$DOTFILES_DIR/.config/environment.d"
@@ -309,6 +330,8 @@ fi
 # Make scripts executable
 if [ "$DRY_RUN" = false ]; then
     find "$DOTFILES_DIR/scripts" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
+    find "$DOTFILES_DIR/.local/share/vscode-host-python/bin" -type f -exec chmod +x {} + 2>/dev/null || true
+    find "$DOTFILES_DIR/.local/bin" -type f -exec chmod +x {} + 2>/dev/null || true
     [ -f "$DOTFILES_DIR/theme.sh" ] && chmod +x "$DOTFILES_DIR/theme.sh"
 fi
 

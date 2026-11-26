@@ -1,0 +1,26 @@
+#!/bin/sh
+if [ -f /.flatpak-info ]; then
+    HELPER_DIR="/home/omarhanykasban/.local/share/vscode-host-python"
+    if [ -n "$PYTHONPATH" ]; then
+        NEW_PYTHONPATH="$HELPER_DIR:$PYTHONPATH"
+    else
+        NEW_PYTHONPATH="$HELPER_DIR"
+    fi
+    set -- \
+        --host \
+        --env=TERM="${TERM:-xterm-256color}" \
+        --env=PYTHONPATH="$NEW_PYTHONPATH" \
+        --env=_VSCODE_FLATPAK_HOST_PYTHON="/home/omarhanykasban/.local/bin/host-python" \
+        ${PYDEVD_DISABLE_FILE_VALIDATION:+--env=PYDEVD_DISABLE_FILE_VALIDATION="$PYDEVD_DISABLE_FILE_VALIDATION"} \
+        ${PYDEVD_USE_FRAME_EVAL:+--env=PYDEVD_USE_FRAME_EVAL="$PYDEVD_USE_FRAME_EVAL"} \
+        ${DEBUGPY_LOG_DIR:+--env=DEBUGPY_LOG_DIR="$DEBUGPY_LOG_DIR"} \
+        ${DEBUGPY_ADAPTER_ENDPOINTS:+--env=DEBUGPY_ADAPTER_ENDPOINTS="$DEBUGPY_ADAPTER_ENDPOINTS"} \
+        ${TEST_RUN_PIPE:+--env=TEST_RUN_PIPE="$TEST_RUN_PIPE"} \
+        ${RUN_TEST_IDS_PIPE:+--env=RUN_TEST_IDS_PIPE="$RUN_TEST_IDS_PIPE"} \
+        ${PYTHONIOENCODING:+--env=PYTHONIOENCODING="$PYTHONIOENCODING"} \
+        ${PYTHONUNBUFFERED:+--env=PYTHONUNBUFFERED="$PYTHONUNBUFFERED"} \
+        /usr/bin/python3 "$@"
+    exec flatpak-spawn "$@"
+else
+    exec /usr/bin/python3 "$@"
+fi
