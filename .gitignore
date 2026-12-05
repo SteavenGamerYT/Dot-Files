@@ -26,3 +26,13 @@ nohup.out
 .config/gtk-4.0/gtk-dark.css
 .local/share/vscode-host-python/__pycache__/
 .local/share/vscode-host-python/scripts/
+
+# VS Code (ignore runtime/cache/storage, keep only User config)
+.config/Code/*
+!.config/Code/User/
+.config/Code/User/*
+!.config/Code/User/settings.json
+!.config/Code/User/keybindings.json
+!.config/Code/User/snippets/
+!.config/Code/User/tasks.json
+!.config/Code/User/mcp.json
