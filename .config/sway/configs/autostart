@@ -36,7 +36,8 @@ exec --no-startup-id uwsm app -- sh -c 'sleep 5 && flatpak run com.discordapp.Di
 exec --no-startup-id uwsm app -- sh -c 'sleep 5 && flatpak run com.rtosta.zapzap'
 exec --no-startup-id uwsm app -- sh -c 'sleep 5 && steam -silent'
 exec --no-startup-id uwsm app -- sh -c 'sleep 5 && heroic'
-exec --no-startup-id uwsm app -- sh -c 'sleep 5 && sunshine'
+# Sunshine is managed via systemd user service: app-dev.lizardbyte.app.Sunshine.service
+#exec --no-startup-id uwsm app -- sh -c 'sleep 5 && sunshine'
 exec --no-startup-id uwsm app -- sh -c 'sleep 5 && flatpak run com.dropbox.Client'
 exec --no-startup-id uwsm app -- sh -c 'sleep 5 && /opt/freedownloadmanager/fdm --hidden'
 exec --no-startup-id uwsm app -- sh -c 'sleep 5 && flatpak run org.qbittorrent.qBittorrent'

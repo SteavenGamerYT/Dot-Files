@@ -390,7 +390,7 @@ cleanup_dev_caches() {
         cleaned_any=true
     fi
 
-    # Python: pip
+    # Python: pip, uv
     if command -v pip &>/dev/null; then
         echo ">>> Purging pip cache..."
         pip cache purge 2>/dev/null || true
@@ -398,6 +398,11 @@ cleanup_dev_caches() {
     elif command -v pip3 &>/dev/null; then
         echo ">>> Purging pip3 cache..."
         pip3 cache purge 2>/dev/null || true
+        cleaned_any=true
+    fi
+    if command -v uv &>/dev/null; then
+        echo ">>> Cleaning uv cache..."
+        uv cache clean 2>/dev/null || true
         cleaned_any=true
     fi
 
