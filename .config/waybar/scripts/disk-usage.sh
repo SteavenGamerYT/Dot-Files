@@ -14,10 +14,7 @@ total_storage_gb=0
 tooltip_lines=()
 
 for mount_point in "${mount_points[@]}"; do
-    [ -e "$mount_point" ] || continue
-    if [ "$mount_point" != "/" ]; then
-        findmnt -M "$mount_point" >/dev/null 2>&1 || continue
-    fi
+    findmnt -M "$mount_point" -t noautofs >/dev/null 2>&1 || continue
 
     usage_line=$(df -h "$mount_point" 2>/dev/null | awk 'NR==2')
     [ -n "$usage_line" ] || continue
